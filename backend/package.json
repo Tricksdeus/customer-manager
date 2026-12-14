@@ -1,0 +1,29 @@
+{
+  "name": "customer-manager-api",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "node --env-file=.env prisma/prepare.mjs && prisma migrate deploy",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file=.env dist/server.js",
+    "dev": "node --env-file=.env --watch --experimental-strip-types src/server.ts",
+    "test": "node --test test/clientes.test.mjs",
+    "seed": "node --env-file=.env prisma/seed.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "express": "^5.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.0",
+    "prisma": "6.19.0",
+    "typescript": "~5.9.3"
+  },
+  "type": "module"
+}
